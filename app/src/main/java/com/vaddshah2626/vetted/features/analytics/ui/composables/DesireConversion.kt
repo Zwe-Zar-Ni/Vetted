@@ -14,12 +14,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.vaddshah2626.vetted.features.analytics.model.DesireConversionDto
+import com.vaddshah2626.vetted.ui.theme.TextTheme
 import ir.ehsannarmani.compose_charts.ColumnChart
 import ir.ehsannarmani.compose_charts.models.BarProperties
 import ir.ehsannarmani.compose_charts.models.Bars
 import ir.ehsannarmani.compose_charts.models.GridProperties
+import ir.ehsannarmani.compose_charts.models.HorizontalIndicatorProperties
+import ir.ehsannarmani.compose_charts.models.LabelHelperProperties
 import ir.ehsannarmani.compose_charts.models.LabelProperties
 
 @Composable
@@ -63,6 +67,24 @@ fun DesireConversion(
                     barProperties = BarProperties(
                         spacing = 3.dp,
                         cornerRadius = Bars.Data.Radius.Rectangle(5.dp, 5.dp),
+                    ),
+                    labelProperties = LabelProperties(
+                        enabled = true,
+                        textStyle = TextStyle(
+                            color = TextTheme.colors.textSecondary
+                        )
+                    ),
+                    indicatorProperties = HorizontalIndicatorProperties(
+                        enabled = true,
+                        textStyle = TextStyle(
+                            color = TextTheme.colors.textSecondary,
+                        )
+                    ),
+                    labelHelperProperties = LabelHelperProperties(
+                        enabled = true,
+                        textStyle = TextStyle(
+                            color = TextTheme.colors.textPrimary
+                        )
                     ),
                     animationSpec = spring(
                         dampingRatio = Spring.DampingRatioMediumBouncy,

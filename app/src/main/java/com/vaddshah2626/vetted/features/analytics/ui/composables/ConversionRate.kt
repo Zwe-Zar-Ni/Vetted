@@ -22,7 +22,7 @@ import com.vaddshah2626.vetted.ui.theme.TextTheme
 
 @Composable
 fun ConversionRate(
-    conversionRate: Double,
+    conversionRate: Int,
     modifier : Modifier = Modifier,
 ) {
     Card(

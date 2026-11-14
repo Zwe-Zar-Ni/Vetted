@@ -15,11 +15,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.vaddshah2626.vetted.features.analytics.model.MonthlySpendingDto
+import com.vaddshah2626.vetted.ui.theme.TextTheme
 import ir.ehsannarmani.compose_charts.LineChart
 import ir.ehsannarmani.compose_charts.models.AnimationMode
 import ir.ehsannarmani.compose_charts.models.DrawStyle
+import ir.ehsannarmani.compose_charts.models.HorizontalIndicatorProperties
+import ir.ehsannarmani.compose_charts.models.LabelHelperProperties
+import ir.ehsannarmani.compose_charts.models.LabelProperties
 import ir.ehsannarmani.compose_charts.models.Line
 
 @Composable
@@ -52,7 +57,7 @@ fun MonthlySpendingTrend(
         Column(
             Modifier.padding(12.dp)
         ) {
-            Text("Category Breakdown")
+            Text("Monthly Spent")
             Spacer(Modifier.height(12.dp))
             LineChart(
                 modifier = Modifier
@@ -62,6 +67,24 @@ fun MonthlySpendingTrend(
                 animationMode = AnimationMode.Together(delayBuilder = {
                     it * 500L
                 }),
+                labelProperties = LabelProperties(
+                    enabled = true,
+                    textStyle = TextStyle(
+                        color = TextTheme.colors.textSecondary
+                    )
+                ),
+                indicatorProperties = HorizontalIndicatorProperties(
+                    enabled = true,
+                    textStyle = TextStyle(
+                        color = TextTheme.colors.textSecondary,
+                    )
+                ),
+                labelHelperProperties = LabelHelperProperties(
+                    enabled = true,
+                    textStyle = TextStyle(
+                        color = TextTheme.colors.textPrimary
+                    )
+                )
             )
         }
     }

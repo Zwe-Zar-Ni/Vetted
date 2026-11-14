@@ -63,8 +63,8 @@ fun AnalyticsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    ConversionRate(conversionRate, Modifier.weight(1f))
-                    AverageReadyDuration(avgDays, Modifier.weight(1f))
+                    ConversionRate(conversionRate.toInt(), Modifier.weight(1f))
+                    AverageReadyDuration(avgDays?.toInt(), Modifier.weight(1f))
                 }
             }
         }
@@ -72,7 +72,7 @@ fun AnalyticsScreen(
         item {
             Spacer(Modifier.height(8.dp))
             Column(
-                Modifier.fillMaxWidth(),
+                Modifier.fillMaxWidth().padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 DesireConversion(desireConversions)

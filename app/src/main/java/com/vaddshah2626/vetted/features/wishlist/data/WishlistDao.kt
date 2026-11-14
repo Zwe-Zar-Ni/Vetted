@@ -16,10 +16,11 @@ import kotlinx.coroutines.flow.Flow
 interface WishlistDao {
 
     @Transaction
-    @Query("SELECT * FROM wishlists WHERE status IN (:status1, :status2) ORDER BY created_at DESC")
+    @Query("SELECT * FROM wishlists WHERE status IN (:status1, :status2, :status3) ORDER BY created_at DESC")
     fun getPendingWishlist(
         status1: ItemStatus = ItemStatus.WISHLISTED,
-        status2: ItemStatus = ItemStatus.READY
+        status2: ItemStatus = ItemStatus.READY,
+        status3: ItemStatus = ItemStatus.CANCELED
     ): Flow<List<WishlistWithDetails>>
 
     @Transaction

@@ -42,15 +42,26 @@ interface AnalyticsDao {
     )
     fun getWishlistPipelineValue(): Flow<Double>
 
+
     @Query(
         """
-    SELECT 
-        CASE 
-            WHEN COUNT(CASE WHEN status IN ('PURCHASED', 'USED_UP', 'BROKEN', 'DAMAGED', 'LOST', 'RETIRED', 'CANCELED') THEN 1 END) = 0 
-            THEN 0.0
+    SELECT
+        CASE
+            WHEN COUNT(*) = 0 THEN 0.0
             ELSE (
-                CAST(COUNT(CASE WHEN status IN ('PURCHASED', 'USED_UP', 'BROKEN', 'DAMAGED', 'LOST', 'RETIRED') THEN 1 END) AS REAL) * 100.0
-                / COUNT(CASE WHEN status IN ('PURCHASED', 'USED_UP', 'BROKEN', 'DAMAGED', 'LOST', 'RETIRED', 'CANCELED') THEN 1 END)
+                CAST(COUNT(
+                    CASE
+                        WHEN status IN (
+                            'PURCHASED',
+                            'USED_UP',
+                            'BROKEN',
+                            'DAMAGED',
+                            'LOST',
+                            'RETIRED'
+                        )
+                        THEN 1
+                    END
+                ) AS REAL) * 100.0 / COUNT(*)
             )
         END
     FROM wishlists

@@ -147,6 +147,7 @@ fun WishlistCard(
                     text = when (wishlist.item.status) {
                         ItemStatus.WISHLISTED -> "READY IN"
                         ItemStatus.READY -> "READY TO BUY"
+                        ItemStatus.CANCELED -> "CANCELLED"
                         else -> ""
                     },
                     color = when (wishlist.item.status) {

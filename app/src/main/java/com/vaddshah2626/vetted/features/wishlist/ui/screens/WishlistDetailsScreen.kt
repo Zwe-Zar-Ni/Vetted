@@ -91,7 +91,7 @@ fun WishlistDetailsScreen(
 
 
     var ratingIndicator = ""
-    for (i in 0..4) {
+    (0..4).forEach { i ->
         ratingIndicator += if (i < (item?.desireRating ?: 1)) {
             "♥\uFE0E"
         } else {
@@ -111,7 +111,9 @@ fun WishlistDetailsScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth().padding(end = 8.dp),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(end = 8.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                         ) {
                             Icon(
@@ -194,7 +196,11 @@ fun WishlistDetailsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(item.name, style = MaterialTheme.typography.headlineLarge)
+                        Text(
+                            item.name,
+                            style = MaterialTheme.typography.headlineLarge,
+                            modifier = Modifier.weight(1f)
+                        )
                         if (category != null) CategoryBadge(category, null)
                     }
                     Column(
@@ -374,7 +380,7 @@ fun WishlistDetailsScreen(
             }
 
             // ? Cancel item
-            if (item != null) {
+            if (item != null && (item.status == ItemStatus.WISHLISTED || item.status == ItemStatus.READY)) {
                 item {
                     Spacer(Modifier.height(20.dp))
                     OutlinedButton(
@@ -382,13 +388,13 @@ fun WishlistDetailsScreen(
                             scope.launch {
                                 viewModel.updateWishlist(
                                     item.copy(
-                                        status = ItemStatus.READY
+                                        status = ItemStatus.CANCELED
                                     )
                                 )
                             }
                         },
                         modifier = Modifier.fillMaxWidth(),
-                        border = BorderStroke(0.dp , MaterialTheme.colorScheme.error)
+                        border = BorderStroke(0.dp, MaterialTheme.colorScheme.error)
                     ) {
                         Text("Cancel Item", color = MaterialTheme.colorScheme.error)
                     }
@@ -405,7 +411,7 @@ fun WishlistDetailsScreen(
                             }
                         },
                         modifier = Modifier.fillMaxWidth(),
-                        border = BorderStroke(0.dp , Color.Transparent)
+                        border = BorderStroke(0.dp, Color.Transparent)
                     ) {
                         Text("Delete Item", color = MaterialTheme.colorScheme.error)
                     }
@@ -422,7 +428,7 @@ fun WishlistDetailsScreen(
             },
             sheetState = sheetState,
         ) {
-            editState?.let { item ->
+            editState?.let { state ->
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -430,8 +436,8 @@ fun WishlistDetailsScreen(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     OutlinedTextField(
-                        value = item.name,
-                        onValueChange = { editState = item.copy(name = it) },
+                        value = state.name,
+                        onValueChange = { editState = state.copy(name = it) },
                         label = { Text("Item Title *") },
                         isError = editState?.name == "",
                         modifier = Modifier.fillMaxWidth(),
@@ -443,11 +449,11 @@ fun WishlistDetailsScreen(
                         ),
                     )
                     Column {
-                        Text("Desire Rating: ${item.desireRating} / 5")
+                        Text("Desire Rating: ${state.desireRating} / 5")
                         Slider(
-                            value = item.desireRating.toFloat(),
+                            value = state.desireRating.toFloat(),
                             onValueChange = {
-                                editState = item.copy(desireRating = it.roundToInt())
+                                editState = state.copy(desireRating = it.roundToInt())
                             },
                             valueRange = 1f..5f,
                             steps = 3
@@ -455,9 +461,9 @@ fun WishlistDetailsScreen(
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         OutlinedTextField(
-                            value = item.minTargetPrice.toString(),
+                            value = state.minTargetPrice.toString(),
                             onValueChange = {
-                                editState = item.copy(minTargetPrice = it.toDouble())
+                                editState = state.copy(minTargetPrice = it.toDouble())
                             },
                             label = { Text("Min Price") },
                             keyboardOptions = KeyboardOptions(
@@ -467,9 +473,9 @@ fun WishlistDetailsScreen(
                             modifier = Modifier.weight(1f)
                         )
                         OutlinedTextField(
-                            value = if (item.maxTargetPrice != null) item.maxTargetPrice.toString() else "",
+                            value = if (state.maxTargetPrice != null) state.maxTargetPrice.toString() else "",
                             onValueChange = {
-                                editState = item.copy(maxTargetPrice = it.toDouble())
+                                editState = state.copy(maxTargetPrice = it.toDouble())
                             },
                             label = { Text("Max Price") },
                             keyboardOptions = KeyboardOptions(
@@ -479,6 +485,17 @@ fun WishlistDetailsScreen(
                             modifier = Modifier.weight(1f)
                         )
                     }
+                    OutlinedTextField(
+                        value = (if(state.variationsNote?.isNotEmpty() ?: false) state.variationsNote else ""),
+                        onValueChange = { editState = state.copy(variationsNote = it) },
+                        label = { Text("Item Variations") },
+                        modifier = Modifier.fillMaxWidth(),
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Text,
+                            imeAction = ImeAction.Done,
+                            capitalization = KeyboardCapitalization.Words
+                        ),
+                    )
                     Button(
                         onClick = {
                             scope.launch { sheetState.hide() }.invokeOnCompletion {

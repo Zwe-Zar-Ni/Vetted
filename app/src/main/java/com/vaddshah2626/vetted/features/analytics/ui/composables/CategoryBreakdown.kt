@@ -2,28 +2,20 @@ package com.vaddshah2626.vetted.features.analytics.ui.composables
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import com.vaddshah2626.vetted.R
 import com.vaddshah2626.vetted.core.db.toKString
 import com.vaddshah2626.vetted.features.analytics.model.CategoryBreakdownDto
 import com.vaddshah2626.vetted.ui.theme.TextTheme
@@ -31,6 +23,9 @@ import ir.ehsannarmani.compose_charts.ColumnChart
 import ir.ehsannarmani.compose_charts.models.BarProperties
 import ir.ehsannarmani.compose_charts.models.Bars
 import ir.ehsannarmani.compose_charts.models.GridProperties
+import ir.ehsannarmani.compose_charts.models.HorizontalIndicatorProperties
+import ir.ehsannarmani.compose_charts.models.LabelHelperProperties
+import ir.ehsannarmani.compose_charts.models.LabelProperties
 
 @Composable
 fun CategoryBreakdown(
@@ -43,7 +38,7 @@ fun CategoryBreakdown(
             values = listOf(
                 Bars.Data(
                     label = "${it.categoryName} ${it.totalSpent.toKString()}",
-                    value = it.itemCount.toDouble(),
+                    value = it.totalSpent,
                     color = SolidColor(MaterialTheme.colorScheme.secondary)
                 )
             ),
@@ -51,7 +46,9 @@ fun CategoryBreakdown(
     }
 
     Card(
-        modifier = Modifier.fillMaxWidth().height(280.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(280.dp),
         shape = MaterialTheme.shapes.small,
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainer
@@ -86,6 +83,24 @@ fun CategoryBreakdown(
                             )
                         )
                     ),
+                    labelProperties = LabelProperties(
+                        enabled = true,
+                        textStyle = TextStyle(
+                            color = TextTheme.colors.textSecondary
+                        )
+                    ),
+                    indicatorProperties = HorizontalIndicatorProperties(
+                        enabled = true,
+                        textStyle = TextStyle(
+                            color = TextTheme.colors.textSecondary,
+                        )
+                    ),
+                    labelHelperProperties = LabelHelperProperties(
+                        enabled = true,
+                        textStyle = TextStyle(
+                            color = TextTheme.colors.textPrimary
+                        )
+                    )
                 )
             }
         }
